@@ -128,18 +128,32 @@ npm run -s queue -- claim --account "$ACCOUNT_ID"
    username, content type, audience, text and ordered `files`. Inspect the
    images. Stop on a mismatch, missing file, wrong audience or duplicate.
    Keep the reservation for reconciliation. Never publish an unexpected job.
-3. Write a fresh caption for each post in the publishing profile's usual
-   language and voice. Take inspiration from the posts just read on that
-   profile. For example, if other artists invite viewers to notice a detail,
-   ask about a detail visible in this artwork. Never copy or closely
-   paraphrase someone else's wording or borrow their personal experiences.
-   Use queued text only for context. Preserve relevant facts, required
-   credits, links and disclosures. Leave the queue unchanged. Use verbatim
-   wording only when the owner explicitly requests it.
+3. Write a fresh caption in the profile's usual language and voice. Imagine
+   sharing the art with a friend who can already see it. Pick one thing
+   worth talking about and go straight to it. One or two short lines usually
+   suffice. Vary the form across posts. Try a playful take, a line of imagined
+   dialogue, a small joke or a question fans could answer in their own way.
+   A good joke can stand alone. For a character running a cafe, for example,
+   “What would she name the house special?” or “She knows my usual. I've
+   been here twice.” Write original lines for each scene. Never reuse these
+   examples, copy feed wording or invent personal experiences.
+
+   Use queued text as background. Keep claims accurate and preserve required
+   credits, links and disclosures. Omit sales copy, set names, image counts,
+   availability and promotional links by default. Include promotion only
+   when requested. Use a character's name if it helps the line land. Leave
+   the queue unchanged. Honor explicit requests for verbatim wording.
+
+   Before opening the composer, read the line aloud in your head. Rewrite
+   it if it lists visible details, reads like alt text or a product listing,
+   or could fit almost any image. Drop generic prompts like “Thoughts?” and
+   requests for likes or replies. If asking a question, make sure there's
+   a fun answer beyond yes or no.
 4. In a fresh X composer check the active handle again. Preserve any unrelated
    drafts. Insert the new caption and attach every returned file in order to
    one post. Verify thumbnails, audience and required media labels. Wait
-   for upload completion. Never split, truncate or add promotional text.
+   for upload completion. Never split or truncate the post.
+   Do not append a promotional footer.
 5. Submit once. Open the new post, verify the author, the caption actually
    entered in the composer and the ordered images, then
    copy the canonical `https://x.com/HANDLE/status/NUMBER` without query or
