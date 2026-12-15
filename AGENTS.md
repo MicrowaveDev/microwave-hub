@@ -23,7 +23,7 @@ If instructions conflict, prefer the nearest in-scope repo-local file rather tha
 
 ## Fast Start
 
-For Twitter/X queue preparation (for example “подготовь твиттер”, “подготовь очередь к ручной публикации”, “подготовь посты в X”), follow [manual Twitter preparation](docs/agent-playbook/twitter-manual.md). Default to preparation when publication intent is ambiguous. Stop at **Awaiting manual publication**. Never claim, send, engage or confirm on the owner's behalf during preparation.
+For “подготовь посты” without another platform or task in context, and for Twitter/X queue preparation (“подготовь твиттер”, “подготовь очередь к ручной публикации”, “подготовь посты в X”), use `$prepare-twitter-posts` when available. Follow [manual Twitter preparation](docs/agent-playbook/twitter-manual.md) even if the skill is unavailable. Default to preparation when publication intent is ambiguous. Stop at **Awaiting manual publication**. Never claim, send, engage or confirm on the owner's behalf during preparation.
 
 For a direct request to publish on Twitter/X (for example “запости в твиттер”, “выложи картинки в X”, “опубликуй в Твиттере” or “post to Twitter”), run the [Twitter browser playbook](docs/agent-playbook/twitter-browser.md) from this hub. Read it before taking a job or acting on X. A quoted example, setup request, question, preview or negation does not authorize publication or engagement. Keep narrower requests such as “без лайков и ответов” in scope.
 
