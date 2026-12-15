@@ -47,22 +47,17 @@ Playwright MCP (`npx -y @playwright/mcp@latest --cdp-endpoint=chrome` in
 From the hub run `npm run task:context -- geesome-client`, then use the local
 client checkout on this machine with the service's data directory. If missing,
 report that dependency. Do not substitute another checkout or posting service.
-All commands below run in `geesome-client/`.
+Run the commands below from the hub root. Never read claim.json, result.json,
+cookies, config or raw API responses directly. Use sanitized CLI summaries.
 
 ```sh
-npm run -s queue -- pending
-npm run -s queue -- list
-npm run -s queue -- list --account "$ACCOUNT_ID" --offset 0
+npm --prefix geesome-client run -s queue -- status
 ```
 
-- Select only accounts of type `twitter` returned by the manual queue. Obtain
-  the local ID from the matching username. Follow each non-null `nextOffset`,
-  including on empty pages. Keep account IDs, local paths and receipts private.
-- Record the initial job IDs per account. List includes future work. Check
-  scheduled times and image counts in the local Posting queue. The read-only
-  local endpoint `/api/jobs?network=twitter&view=queue&limit=100&offset=0`
-  also provides `payload.attachments` and status. Paginate as needed and
-  match by job ID. Never print raw responses, claim tokens or configuration.
+- Use the selected manual Twitter profiles from status. Record initial
+  queued job IDs, schedules and image counts. Check processing, needs_review
+  and unresolved receipts before continuing. Keep local IDs, files and
+  revisions private. Never resume after submit_started or confirmed.
 - Use only queued local image jobs. Exclude server jobs, text-only work,
   future posts, unresolved outcomes and already published media. Inspect
   processing and review rows for possible duplicates before continuing.
@@ -119,7 +114,7 @@ text-only or otherwise out-of-scope job could be claimed next, leave it queued
 and report the obstacle. The CLI reserves by account, not by job ID.
 
 ```sh
-npm run -s queue -- claim --account "$ACCOUNT_ID"
+npm --prefix geesome-client run -s queue -- claim --account "$ACCOUNT_ID"
 ```
 
 1. A null job means nothing is available now. Respect node timing and stop
@@ -149,12 +144,17 @@ npm run -s queue -- claim --account "$ACCOUNT_ID"
    or could fit almost any image. Drop generic prompts like “Thoughts?” and
    requests for likes or replies. If asking a question, make sure there's
    a fun answer beyond yes or no.
+   Record `npm --prefix geesome-client run -s queue -- stage "$JOB_ID" --set caption_ready`.
+   Stop if any stage update fails. Never skip or reset a stage.
 4. In a fresh X composer check the active handle again. Preserve any unrelated
    drafts. Insert the new caption and attach every returned file in order to
    one post. Verify thumbnails, audience and required media labels. Wait
    for upload completion. Never split or truncate the post.
    Do not append a promotional footer.
-5. Submit once. Open the new post, verify the author, the caption actually
+   Record `npm --prefix geesome-client run -s queue -- stage "$JOB_ID" --set media_uploaded`.
+5. Immediately before submitting, record
+   `npm --prefix geesome-client run -s queue -- stage "$JOB_ID" --set submit_started`.
+   Submit once. Open the new post, verify the author, the caption actually
    entered in the composer and the ordered images, then
    copy the canonical `https://x.com/HANDLE/status/NUMBER` without query or
    fragment. A toast, redirect or cleared composer alone is insufficient.
@@ -162,7 +162,7 @@ npm run -s queue -- claim --account "$ACCOUNT_ID"
    the returned ID and `posted` status before taking another job.
 
 ```sh
-npm run -s queue -- posted "$JOB_ID" --url "$POST_URL"
+npm --prefix geesome-client run -s queue -- posted "$JOB_ID" --url "$POST_URL"
 ```
 
 Repeat only for remaining eligible jobs in the initial set, within the owner's
@@ -174,12 +174,12 @@ Leave automatic posting and all schedule settings untouched.
 - Lost claim response: inspect pending receipts and the Posting queue. Do
   not claim again to recover a missing result.
 - Interrupted download before submission: verify no post exists and use
-  `npm run -s queue -- resume "$JOB_ID"` for that same reservation.
+  `npm --prefix geesome-client run -s queue -- resume "$JOB_ID"` for that same reservation.
 - Uncertain submit: inspect the correct profile and recent posts. If still
-  uncertain, use `npm run -s queue -- review "$JOB_ID"` and stop. Never
+  uncertain, use `npm --prefix geesome-client run -s queue -- review "$JOB_ID"` and stop. Never
   post again to test whether the first submission succeeded.
 - Lost acknowledgement: inspect history and use
-  `npm run -s queue -- retry "$JOB_ID"` for the saved result only.
+  `npm --prefix geesome-client run -s queue -- retry "$JOB_ID"` for the saved result only.
   Never edit receipt files or discard a conflicting result.
 
 Report in the owner's language, grouped by @handle. Include confirmed likes,

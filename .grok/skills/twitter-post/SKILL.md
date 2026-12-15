@@ -5,6 +5,10 @@ description: Publish due GeeSome image posts to Twitter/X through the browser on
 
 # Twitter posting from the hub
 
+For “подготовь посты” use [prepare-twitter-posts](../prepare-twitter-posts/SKILL.md) and stop before sending.
+Never read receipts, credentials or raw API responses. Follow the playbook's
+stage commands in order. Never repeat a submission after submit_started.
+
 Read the [Twitter browser playbook](../../../docs/agent-playbook/twitter-browser.md)
 from the hub before acting. Follow it for account selection, feed interactions,
 browser publication, acknowledgement and recovery. Run it once per request.
