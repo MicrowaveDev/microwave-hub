@@ -8,7 +8,10 @@ description: Prepare GeeSome Twitter/X posts for the owner's manual publication 
 Read [manual preparation](../../../docs/agent-playbook/twitter-manual.md) first.
 Use its hub-root CLI commands. Start with status even if an earlier run
 reported an empty queue. Keep each profile separate. For interrupted work
-use compare and report incomplete coverage. Never open receipts, cookies,
+follow the processing row's nextAction and reservation.stale. Never
+recalculate age from recordedAt or the local clock. Report incomplete
+coverage. A recover hint still requires independent confirmation.
+Use CLI feed with cookies only, without browser MCP. Never open receipts, cookies,
 configuration or raw API responses. Never treat a claimed stage or a missing
 match as proof that no post was sent.
 
