@@ -49,7 +49,9 @@ returned by inspect. Keep private details out of the report.
    manual tab before proceeding. Never recreate the job.
 7. Report prepared, recovered, unresolved and skipped counts per handle and any blockers. Point
    the owner to Posting → Awaiting manual publication. The owner copies
-   the text, downloads images, posts on x.com and confirms the permalink.
+   the text, copies or downloads each image in order, publishes on x.com
+   and clicks **Post sent** to check the profile for a matching post.
+   Never press this button on the owner's behalf.
 
 ## Interrupted jobs
 
