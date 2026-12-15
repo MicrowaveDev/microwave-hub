@@ -60,6 +60,11 @@ engagement bait, prior interactions and posts already selected from the other
 profile. Keep safe profiles on safe content. Never interact with the owner's
 own accounts from one another.
 
+Notice how the captions you read on this profile use tone, length, humor
+or questions. Keep this reading step even when the owner skips likes and
+replies. If the feed is unavailable or the owner explicitly skips reading,
+draw on the images and profile voice alone. Never invent feed observations.
+
 Choose individual posts on their merits. Like a few that genuinely stand out
 after checking the button state. Reply where a specific observation adds
 something, preferably when the author invites feedback. Use the author's
@@ -92,14 +97,23 @@ npm run -s queue -- claim --account "$ACCOUNT_ID"
    username, content type, audience, text and ordered `files`. Inspect the
    images. Stop on a mismatch, missing file, wrong audience or duplicate.
    Keep the reservation for reconciliation. Never publish an unexpected job.
-3. In a fresh X composer check the active handle again. Preserve any unrelated
-   drafts. Insert the exact queued text and attach every returned file in order
-   to one post. Verify thumbnails, audience and required media labels. Wait
+3. Write a fresh caption for each post in the publishing profile's usual
+   language and voice. Take inspiration from the posts just read on that
+   profile. For example, if other artists invite viewers to notice a detail,
+   ask about a detail visible in this artwork. Never copy or closely
+   paraphrase someone else's wording or borrow their personal experiences.
+   Use queued text only for context. Preserve relevant facts, required
+   credits, links and disclosures. Leave the queue unchanged. Use verbatim
+   wording only when the owner explicitly requests it.
+4. In a fresh X composer check the active handle again. Preserve any unrelated
+   drafts. Insert the new caption and attach every returned file in order to
+   one post. Verify thumbnails, audience and required media labels. Wait
    for upload completion. Never split, truncate or add promotional text.
-4. Submit once. Open the new post, verify the author, text and images, then
+5. Submit once. Open the new post, verify the author, the caption actually
+   entered in the composer and the ordered images, then
    copy the canonical `https://x.com/HANDLE/status/NUMBER` without query or
    fragment. A toast, redirect or cleared composer alone is insufficient.
-5. Set `JOB_ID` and `POST_URL` from that verified pair. Acknowledge and check
+6. Set `JOB_ID` and `POST_URL` from that verified pair. Acknowledge and check
    the returned ID and `posted` status before taking another job.
 
 ```sh
