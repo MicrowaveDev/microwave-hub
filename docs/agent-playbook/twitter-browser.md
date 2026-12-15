@@ -80,9 +80,13 @@ npm run -s queue -- list --account "$ACCOUNT_ID" --offset 0
 
 ## 2. Read the feed once per selected profile
 
-Open Following and read a short sample of recent posts. Look at the actual
-artwork, caption and conversation. Prefer artists the profile follows and
-work that fits its audience. Skip ads, sensitive personal situations, disputes,
+On Home, use **For you** by default. If it is already selected, keep it open.
+Otherwise select **For you** and verify the active tab before reading.
+Use **Following** only when the owner explicitly requests it.
+
+Read a short sample of recent posts. Look at the actual artwork, caption
+and conversation. Prefer art that fits the profile's audience.
+Skip ads, sensitive personal situations, disputes,
 engagement bait, prior interactions and posts already selected from the other
 profile. Keep safe profiles on safe content. Never interact with the owner's
 own accounts from one another.
