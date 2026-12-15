@@ -19,6 +19,29 @@ site, create an engagement loop, bypass a challenge or try to disguise activity.
 If the owner wants to handle interactions personally, surface the selected
 links and suggested replies and wait for their handoff.
 
+## Browser
+
+The owner's already signed-in Chrome is the user MCP server `browser`:
+Playwright MCP (`npx -y @playwright/mcp@latest --cdp-endpoint=chrome` in
+`~/.grok/config.toml`). Chrome must allow remote debugging at
+`chrome://inspect/#remote-debugging`. There is no built-in Grok browser.
+
+- Discover tools with `search_tool` (for example `browser navigate snapshot`)
+  and call them with `use_tool` only after reading the schema. Catalog names
+  look like `browser__browser_navigate`. The publish flow needs
+  `browser_navigate`, `browser_snapshot`, `browser_click`, `browser_type`,
+  `browser_file_upload`, `browser_tabs`, `browser_take_screenshot` and
+  `browser_wait_for`.
+- Open each page with `browser_navigate`. Read `browser_snapshot` before
+  every click or keystroke, and take the signed-in handle from that snapshot.
+  After the composer file picker is open, attach the claimed images with
+  `browser_file_upload` and their absolute paths, in order.
+- If this session has no `browser__` tools, it started before the server
+  connected. Stop, leave the queue untouched, and tell the owner to open a
+  new Grok session. Do not edit MCP config and do not run `grok mcp add`.
+- If navigation fails because Chrome is not debuggable, say so and stop.
+  Do not launch another browser, a fresh profile, or `browser_close`.
+
 ## 1. Find the right queue before acting
 
 From the hub run `npm run task:context -- geesome-client`, then use the local
@@ -49,10 +72,11 @@ npm run -s queue -- list --account "$ACCOUNT_ID" --offset 0
   post could belong to multiple profiles, ask which one. Never copy a post to
   the other profile. With no due images report the next scheduled time in the
   owner's timezone, if known, and finish without social actions.
-- Open [X Home](https://x.com/home). Verify the signed-in @handle in the
-  account menu, including any SFW suffix. Switch only to the matching signed-in
-  profile. If login, a challenge, an ambiguous identity or missing upload
-  support blocks progress, stop before claiming. Leave sign-in to the owner.
+- Open [X Home](https://x.com/home) with `browser_navigate`. Verify the
+  signed-in @handle in the account menu, including any SFW suffix. Switch
+  only to the matching signed-in profile. If login, a challenge, an ambiguous
+  identity or missing upload support blocks progress, stop before claiming.
+  Leave sign-in to the owner.
 
 ## 2. Read the feed once per selected profile
 

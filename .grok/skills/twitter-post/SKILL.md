@@ -15,10 +15,11 @@ If the playbook is missing, stop and report the missing path.
 - For `/twitter-post preview`, “покажи очередь” or a dry run, use only
   read-only queue checks. Report due and scheduled counts by handle and
   next scheduled time. Never claim, acknowledge or interact on X in preview.
-- Before a live run verify browser access, image upload support and the
-  signed-in handle. Grok search alone cannot publish. If any prerequisite
-  is missing, report the blocker and leave jobs queued. Do not change trust,
-  credentials, MCP settings or automatic posting.
+- Before a live run verify the user MCP server `browser`, image upload and
+  the signed-in handle. The playbook names that server and how to call it.
+  Grok search alone cannot publish. If any prerequisite is missing, report
+  the blocker and leave jobs queued. Do not change trust, credentials, MCP
+  settings or automatic posting.
 - Do not use em dashes (U+2014) in captions or replies. Check before sending.
 - Write an original caption grounded in the images and inspired by posts
   read on that profile during this run. Use the queued text for context
