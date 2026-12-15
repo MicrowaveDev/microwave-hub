@@ -23,6 +23,8 @@ If instructions conflict, prefer the nearest in-scope repo-local file rather tha
 
 ## Fast Start
 
+For a direct request to publish on Twitter/X (for example “запости в твиттер”, “выложи картинки в X”, “опубликуй в Твиттере” or “post to Twitter”), run the [Twitter browser playbook](docs/agent-playbook/twitter-browser.md) from this hub. Read it before taking a job or acting on X. A quoted example, setup request, question, preview or negation does not authorize publication or engagement. Keep narrower requests such as “без лайков и ответов” in scope.
+
 For non-trivial work:
 
 0. If the user says "production image-description queue", "image-description queue", or "image description subagents", route directly to `artist-helper` and run `npm run task:context -- artist-helper`. After that, read only `artist-helper/AGENTS.md` if the queue workflow is not already in context, then run the production wrapper it names. Do not read `portable-agent-instructions.md`, `SUBMODULES.md`, `package.json`, README files, run `npm run find:repos`, broad `rg`, or other routing probes for that workflow; `artist-helper/AGENTS.md` and the generated queue JSON are the sources of truth.
