@@ -23,6 +23,7 @@ Operational metadata lives in [submodules.manifest.json](/Users/microwavedev/wor
 | agent viewer, agent logs, rollout JSONL, Codex sessions, Claude task outputs | `agent-viewer` | Local viewer for agent task/session outputs and log analysis exports. |
 | apiDoc template, API docs template, generated docs UI, docs theme | `apidoc-template` | HTML/CSS/JS template used by generated API documentation. |
 | apiDoc TypeScript plugin, `@apiInterface`, API docs parsing, generated API schema parsing | `apidoc-plugin-ts` | TypeScript parser/plugin support for API documentation generation. |
+| beauty bot, salon booking | `beauty-bot` | Private Telegram booking project. |
 
 ## Detailed Notes
 
@@ -235,6 +236,11 @@ Operational metadata lives in [submodules.manifest.json](/Users/microwavedev/wor
   - `src/`
   - `test/`
   - `package.json`
+
+### `beauty-bot`
+
+- Private submodule. Access is required to initialize it.
+- Start with the project plan in `README.md`.
 
 ## Ambiguity Rules
 

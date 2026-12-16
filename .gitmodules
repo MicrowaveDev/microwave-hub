@@ -43,3 +43,6 @@
 [submodule "meat-master"]
 	path = meat-master
 	url = git@github.com:nuclear-pancakes/meat-master.git
+[submodule "beauty-bot"]
+	path = beauty-bot
+	url = git@github.com:MicrowaveDev/beauty-bot.git

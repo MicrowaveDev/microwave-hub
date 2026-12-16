@@ -403,6 +403,26 @@
       "downstreamConsumers": [
         "geesome-node"
       ]
+    },
+    {
+      "name": "beauty-bot",
+      "path": "beauty-bot",
+      "baseBranch": "main",
+      "pushPolicy": "direct_to_base",
+      "compareBase": "main",
+      "pointerUpdatePolicy": "manual_after_merge",
+      "packageManager": "npm",
+      "installCommand": null,
+      "quickVerifyCommand": "node -e \"require('./prices.json'); require('./eval/scenarios.json')\"",
+      "fullVerifyCommand": "node -e \"require('./prices.json'); require('./eval/scenarios.json')\"",
+      "localInstructions": null,
+      "keywords": [
+        "beauty bot",
+        "beauty-bot",
+        "salon booking"
+      ],
+      "dependsOn": [],
+      "downstreamConsumers": []
     }
   ]
 }
