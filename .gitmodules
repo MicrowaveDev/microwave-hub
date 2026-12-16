@@ -46,3 +46,4 @@
 [submodule "beauty-bot"]
 	path = beauty-bot
 	url = git@github.com:MicrowaveDev/beauty-bot.git
+	branch = dev

@@ -240,7 +240,7 @@ Operational metadata lives in [submodules.manifest.json](/Users/microwavedev/wor
 ### `beauty-bot`
 
 - Private submodule. Access is required to initialize it.
-- Start with the project plan in `README.md`.
+- Commit and push directly to `dev` without pull requests. Follow `beauty-bot/AGENTS.md` and the project plan in `beauty-bot/README.md`.
 
 ## Ambiguity Rules
 
