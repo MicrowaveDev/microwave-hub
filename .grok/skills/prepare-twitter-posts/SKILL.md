@@ -15,6 +15,12 @@ Use CLI feed with cookies only, without browser MCP. Never open receipts, cookie
 configuration or raw API responses. Never treat a claimed stage or a missing
 match as proof that no post was sent.
 
-Follow the playbook for For you, image inspection and original captions.
+Only process due: true rows. Never include future jobs or change existing
+manual_ready rows. Trust the operator's SFW/NSFW assignments. Do not
+classify, reroute or skip based on appearance. For each profile with due work
+read feed --pages 3 once. Use inspect-batch in global schedule order and
+prepare-batch --check before saving reviewed captions via stdin. Vary hooks,
+avoid scene inventories and repeated phrasing. Never use /tmp, ad hoc
+scripts or saved feed files. Verify per-job results as in the playbook.
 Stop at Awaiting manual publication. Do not claim, publish, engage or
 acknowledge a result. Report counts and blockers by profile.
