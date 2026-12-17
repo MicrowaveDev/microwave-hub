@@ -24,6 +24,7 @@ Operational metadata lives in [submodules.manifest.json](/Users/microwavedev/wor
 | apiDoc template, API docs template, generated docs UI, docs theme | `apidoc-template` | HTML/CSS/JS template used by generated API documentation. |
 | apiDoc TypeScript plugin, `@apiInterface`, API docs parsing, generated API schema parsing | `apidoc-plugin-ts` | TypeScript parser/plugin support for API documentation generation. |
 | beauty bot, salon booking | `beauty-bot` | Private Telegram booking project. |
+| турнир на ставках, bet.settled, bet.rollback | `igame-app` | Tournament leaderboard. |
 
 ## Detailed Notes
 
@@ -241,6 +242,11 @@ Operational metadata lives in [submodules.manifest.json](/Users/microwavedev/wor
 
 - Private submodule. Access is required to initialize it.
 - Commit and push directly to `dev` without pull requests. Follow `beauty-bot/AGENTS.md` and the project plan in `beauty-bot/README.md`.
+
+### `igame-app`
+
+- NestJS tournament service using PostgreSQL and RabbitMQ.
+- Follow `igame-app/AGENTS.md` and open pull requests against `main`.
 
 ## Ambiguity Rules
 

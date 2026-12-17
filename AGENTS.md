@@ -126,3 +126,4 @@ When the active request matches one of the patterns below, load and follow the l
 - `apidoc-template`
 - `apidoc-plugin-ts`
 - `beauty-bot`
+- `igame-app`

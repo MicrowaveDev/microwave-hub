@@ -423,6 +423,27 @@
       ],
       "dependsOn": [],
       "downstreamConsumers": []
+    },
+    {
+      "name": "igame-app",
+      "path": "igame-app",
+      "baseBranch": "main",
+      "pushPolicy": "pull_request",
+      "compareBase": "main",
+      "pointerUpdatePolicy": "manual_after_base_branch_update",
+      "packageManager": "npm",
+      "installCommand": "npm ci",
+      "quickVerifyCommand": "npm run build && npm test",
+      "fullVerifyCommand": "docker compose up -d --wait && npm test && npm run test:e2e",
+      "localInstructions": "igame-app/AGENTS.md",
+      "keywords": [
+        "igame-app",
+        "турнир на ставках",
+        "bet.settled",
+        "bet.rollback"
+      ],
+      "dependsOn": [],
+      "downstreamConsumers": []
     }
   ]
 }

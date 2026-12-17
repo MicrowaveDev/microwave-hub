@@ -47,3 +47,7 @@
 	path = beauty-bot
 	url = git@github.com:MicrowaveDev/beauty-bot.git
 	branch = dev
+[submodule "igame-app"]
+	path = igame-app
+	url = git@github.com:MicrowaveDev/igame-app.git
+	branch = main
