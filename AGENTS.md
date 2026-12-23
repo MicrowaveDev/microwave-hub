@@ -87,6 +87,7 @@ Do not read every submodule doc up front. Route first, then load only the repo i
 
 When the active request matches one of the patterns below, load and follow the linked playbook in addition to the hub rules above. Treat the playbook as the source of truth for that task shape.
 
+- **Orchestration across sessions** — when the user asks to delegate a plan, coordinate new sessions or supervise execution through completion, follow [the orchestration playbook](docs/agent-playbook/orchestration.md). Keep the original agent responsible for integration and verification.
 - **Agent log analysis** — when the user asks to analyze, review, or extract findings from agent chat logs, rollout JSONL files, agent-viewer exports, CI-agent traces, or workflow transcripts (including requests phrased as "what should we improve in the agent flow", "where did the agent waste time", "find regressions in this rollout"), follow [AGENT_LOG_ANALYSIS_RULES.md](/Users/microwavedev/workspace/microwave-hub/AGENT_LOG_ANALYSIS_RULES.md). Read it before producing the analysis and use its required output shape unless the user explicitly asks for a narrower report.
 
 ## Hub Helpers
