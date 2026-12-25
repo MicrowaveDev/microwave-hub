@@ -1,18 +1,20 @@
 # Designing and reviewing interfaces
 
-Use this guide twice. Before the first layout, decide what the user needs to do. Before handoff, perform that task in the implementation. For a concept or screenshot review, identify what the image proves and list the interactions still to check. Keep the scope of the user's request.
+Use this guide for any user-facing interface, from a single control to a complete product. Apply the checks relevant to its platform, audience and task. Follow the project's design system and platform conventions. Examples illustrate decisions, not a prescribed layout.
+
+Use it twice. Before the first layout, decide what the user needs to do. Before handoff, perform that task in the implementation. For a concept or screenshot review, identify what the image proves and list the interactions still to check. Keep the scope of the user's request.
 
 ## 1. Start with a decision
 
-Write one sentence describing the user, the moment and the intended result. For example, “Before a call, I want to know whether I will get automatic answers and how to start.” Show the smallest supported view first. Can someone tell what will happen next without reading help?
+Write one sentence describing the user, the moment and the intended result. For example, “On a phone, a returning customer needs to find a delayed order and see the next step.” Identify what should be noticed first, what can wait and what success looks like. On a reading or monitoring screen, the content itself may be the priority.
 
 For each changed flow, fill in the relevant rows below. A few lines in the review are enough. Keep explicit requirements, later decisions and design suggestions separate.
 
 | Starting state | Action | Expected change | Must stay stable | Evidence to collect |
 | --- | --- | --- | --- | --- |
-| Speech model missing | Open setup | Explain what is unavailable and offer setup or manual entry | No recording starts | First-run capture and device call log |
+| Empty workspace | Create first item | Show the new item and how to edit it | No unrelated setup required | First-use walkthrough |
 | File selected | Cancel replacement | Previous selection remains | No new permission or false success | Before and after values |
-| Reading an answer | A new question arrives | Show a way to jump to it | Current text, scroll and tab positions | Interaction test and paired views |
+| Reading a message | A new message arrives | Show a way to jump to it | Current text, scroll and tab positions | Interaction test and paired views |
 | Saving fails | Retry | Explain what was saved and what can be recovered | Prior valid destination and user input | Failure and recovery test |
 
 Pick cases that fit the product. Include the normal path and the most consequential failure. Consider first use, partial setup, loading, no results, permission denied, retry, completion and reopening.
@@ -21,24 +23,39 @@ Pick cases that fit the product. Include the normal path and the most consequent
 
 | When the user needs it | Where it belongs | Example |
 | --- | --- | --- |
-| Every run | Beside the primary action | Topic and interview language |
-| Occasionally | Settings, with a summary of the current value | Input device or storage folder |
-| Only when enabled | Inside the relevant option | API key for an optional provider |
-| Only to understand a term | Help available by hover, focus and tap | Model format, full path or shortcut |
-| At completion | Beside the result | Open the saved file or copy its path |
+| Every task | Near the content it affects | Date range above a report |
+| Occasionally | Preferences or a secondary menu | Default currency |
+| Only when enabled | Inside the relevant option | Repeat interval for a recurring event |
+| Only to understand a term | Help available by hover, focus and tap | File format or shortcut |
+| At completion | Beside the result | View order or download receipt |
 
-- Keep one clear primary action per decision. Label it with its actual outcome. Show demo data, missing prerequisites and degraded behavior when they change expectations. Distinguish “Files selected” from “Verified”.
-- Show the scope of recording, external transfers, costs, destructive effects and required consent before commitment. Keep errors and the next recovery action visible. Never hide these in a tooltip.
+- Where a decision is required, emphasize its primary action. Label it with the actual outcome. Show sample data, missing prerequisites and degraded behavior when they change expectations. Distinguish “Saved locally” from “Synced”.
+- Show the scope of data collection, external transfers, costs, destructive effects and required consent before commitment. Keep errors and the next recovery action visible. Never hide these in a tooltip.
 - Remove repeated headings, decorative containers and instructions already conveyed by controls. Use the product's typography, colors, spacing and icon language across menus, focus states, dialogs and help. Preserve contrast in each supported theme.
-- Prefer task names such as “Pause detection” to implementation names. Keep labels visible after fields are filled. Offer choose, change, clear and cancel where relevant. A compact summary should expose missing setup and failures.
+- Use the user's vocabulary. Prefer “Download invoice” to “Generate PDF artifact”. Keep labels visible after fields are filled. Offer choose, change, clear and cancel where relevant. A compact summary should expose missing setup and failures.
 - For long settings, group by user goal. An accordion suits independent tasks. Keep comparable choices together when users need to see them side by side. Open the relevant group from a setup prompt and focus its control. Preserve in-progress values across sections.
-- Give independent choices separate controls. For example, switching the wording of an answer should keep the selected search result. Label a status as a status so it cannot be mistaken for another tab.
+- Give independent choices separate controls. Switching a gallery from grid to list should keep the current filter and selection. Make status indicators visually distinct from tabs and buttons.
 
 ### Can a new user finish without knowing the architecture?
 
-Try a fresh installation with no account, files, keys or prior knowledge. Then try the same task with the intended integration. At each step ask what the user must supply, where they can get it, what stays local and how they know it worked. A clearer label on an unexplained file picker still leaves a novice stuck.
+Try the first visit with realistic defaults and no prior knowledge. Repeat with saved data or a connected account. At each step ask what the user must supply, where they can get it, what changes and how they know it worked. A clearer label on an unexplained file picker still leaves a novice stuck. Offer an example, a preview or a safe way to try the task when practical.
 
-In Micro Trainer, speech recognition supplies a question and the library supplies an answer. Verify both steps independently. A sample question can prove that search works without testing the microphone. A successful transcription can still lead to an empty library. Offer a way to try the product before advanced configuration, show missing dependencies beside the affected action and keep manual configuration available for experienced users.
+### Choose the checks that fit the surface
+
+| Surface | Try this before approving |
+| --- | --- |
+| Content page or navigation | Enter through a deep link. Can the reader identify where they are, scan headings and return without losing their place? |
+| Form or checkout | Submit incomplete data, fix one field and submit twice. Preserve valid input, associate errors with fields and prevent duplicate effects. |
+| Table, chart or dashboard | Compare zero, missing, stale and filtered data. Check units, sorting, empty results and a way to clear filters. |
+| Editor or canvas | Change selection, undo, interrupt a save and reopen. Check what persisted and how unsaved work is recovered. |
+| Mobile or touch interface | Open the software keyboard, rotate and go back. Keep the focused field and next action reachable. Provide alternatives to hover and precision gestures. |
+| Command-line interface | Check help, narrow terminals, invalid input and cancellation. Keep errors actionable and avoid relying on color or animation alone. |
+
+### Make the visual hierarchy deliberate
+
+Start with reading order and group related items by proximity. Use consistent alignment, type sizes and spacing before adding borders. Reserve strong contrast for important content, actions and warnings. Review realistic dense content as well as sparse states. At narrow widths decide what wraps, moves or scrolls. Preserve access to essential values and actions.
+
+Use semantic controls with accessible names, roles and states. Check logical focus order and announcements for errors and asynchronous updates. Support text enlargement, sufficient contrast, usable touch targets and reduced motion where applicable. Test important distinctions without color. Check right-to-left layouts when supported.
 
 ## 3. Review the transitions
 
@@ -59,10 +76,4 @@ Prioritize misleading outcomes, privacy and lost work, then blocked tasks and ac
 
 At handoff, link the relevant evidence and identify the revision, viewport, theme, runtime and data source. Separate a mockup, a rendered UI with simulated services and a verified native interaction. State any gaps. A review-only request ends with findings and recommendations.
 
-## Where these checks came from
-
-Micro Trainer is a worked example. Its small window and specific controls are product choices.
-
-- [Setup and recovery](https://github.com/MicrowaveDev/micro-trainer/pull/9) exposed a lost folder preference. Test an accepted start, a rejected replacement and a restart.
-- [Answer styles](https://github.com/MicrowaveDev/micro-trainer/pull/11) separated wording from search matches. The later [alignment checks](https://github.com/MicrowaveDev/micro-trainer/pull/13) show how to measure movement when a badge appears.
-- [Compact settings](https://github.com/MicrowaveDev/micro-trainer/pull/15) moved infrequent choices out of the main flow. [Follow-up interaction tests](https://github.com/MicrowaveDev/micro-trainer/pull/17) cover the edges of highlighted rows and mixed keyboard and pointer use.
+Keep product-specific examples, dimensions, test commands and regression history in the project's own documentation. Link to this guide from local instructions when a project also runs standalone.
