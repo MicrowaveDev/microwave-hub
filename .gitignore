@@ -23,3 +23,7 @@ temp/agent-command-output/
 temp/agent-flow-checkpoints/
 temp/context-efficiency-implementation/
 temp/context-efficiency-weekly/
+
+# Independent optional checkouts with their own Git boundaries.
+/career-workspace/
+/memora/

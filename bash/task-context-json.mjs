@@ -19,7 +19,7 @@ function git(repo, args) {
 
 function repoConfig(alias) {
   if (alias === 'hub') return { name: 'hub', path: root, ...manifest.hub };
-  const entry = manifest.submodules.find((repo) => repo.name === alias || repo.path === alias);
+  const entry = [...manifest.submodules, ...manifest.optionalRepositories].find((repo) => repo.name === alias || repo.path === alias);
   if (!entry) throw new Error(`Unknown repo: ${alias}`);
   return { ...entry, path: path.join(root, entry.path) };
 }

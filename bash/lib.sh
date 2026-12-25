@@ -38,6 +38,9 @@ resolve_repo() {
     return 0
   fi
 
+  if [[ "$alias" == "career-agent" ]]; then
+    alias="career-workspace/career-agent"
+  fi
   while read -r path; do
     if [[ "$alias" == "$path" || "$alias" == "$(basename "$path")" ]]; then
       echo "$HUB_ROOT/$path"
@@ -80,7 +83,7 @@ if repo_name == "hub":
     value = data.get("hub", {}).get(field)
 else:
     value = None
-    for repo in data.get("submodules", []):
+    for repo in data.get("submodules", []) + data.get("optionalRepositories", []):
         if repo.get("name") == repo_name or repo.get("path") == repo_name:
             value = repo.get(field)
             break

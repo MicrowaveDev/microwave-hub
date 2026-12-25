@@ -23,6 +23,29 @@
       "bash/verify-helpers.sh"
     ]
   },
+  "optionalRepositories": [
+    {
+      "name": "career-workspace",
+      "path": "career-workspace",
+      "baseBranch": "main",
+      "quickVerifyCommand": "python3 scripts/memory.py test",
+      "fullVerifyCommand": "python3 scripts/memory.py test"
+    },
+    {
+      "name": "career-agent",
+      "path": "career-workspace/career-agent",
+      "baseBranch": "main",
+      "quickVerifyCommand": "python3 -m unittest discover -s tests -t .",
+      "fullVerifyCommand": "python3 -m unittest discover -s tests -t ."
+    },
+    {
+      "name": "memora",
+      "path": "memora",
+      "baseBranch": "main",
+      "quickVerifyCommand": "pnpm build",
+      "fullVerifyCommand": "pnpm build"
+    }
+  ],
   "submodules": [
     {
       "name": "psycho-game",

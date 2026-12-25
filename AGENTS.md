@@ -23,6 +23,8 @@ If instructions conflict, prefer the nearest in-scope repo-local file rather tha
 
 ## Fast Start
 
+For CV, interview preparation, career knowledge or LinkedIn outreach, use the optional standalone project in `career-workspace/`. Run `npm run task:context -- --skip-pull career-workspace` and follow its local instructions. For its nested CLI use `career-workspace/career-agent`. See [optional repositories](SUBMODULES.md#optional-repositories). Keep all personal materials out of the hub.
+
 For “подготовь посты” without another platform or task in context, and for Twitter/X queue preparation (“подготовь твиттер”, “подготовь очередь к ручной публикации”, “подготовь посты в X”), use `$prepare-twitter-posts` when available. Follow [manual Twitter preparation](docs/agent-playbook/twitter-manual.md) even if the skill is unavailable. Default to preparation when publication intent is ambiguous. Stop at **Awaiting manual publication**. Never claim, send, engage or confirm on the owner's behalf during preparation.
 
 For a direct request to publish on Twitter/X (for example “запости в твиттер”, “выложи картинки в X”, “опубликуй в Твиттере” or “post to Twitter”), run the [Twitter browser playbook](docs/agent-playbook/twitter-browser.md) from this hub. Read it before taking a job or acting on X. A quoted example, setup request, question, preview or negation does not authorize publication or engagement. Keep narrower requests such as “без лайков и ответов” in scope.
