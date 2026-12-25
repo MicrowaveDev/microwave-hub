@@ -55,3 +55,7 @@
 	path = micro-trainer
 	url = git@github.com:MicrowaveDev/micro-trainer.git
 	branch = main
+[submodule "micro-memora"]
+	path = micro-memora
+	url = git@github.com:MicrowaveDev/micro-memora.git
+	branch = main

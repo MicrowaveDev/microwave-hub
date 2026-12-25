@@ -469,6 +469,27 @@
       "downstreamConsumers": []
     },
     {
+      "name": "micro-memora",
+      "path": "micro-memora",
+      "baseBranch": "main",
+      "pushPolicy": "pull_request",
+      "compareBase": "main",
+      "pointerUpdatePolicy": "manual_after_base_branch_update",
+      "packageManager": "none",
+      "installCommand": "",
+      "quickVerifyCommand": "git diff --check",
+      "fullVerifyCommand": "git diff --check && test -s README.md && test -s docs/plan.md",
+      "localInstructions": "micro-memora/AGENTS.md",
+      "keywords": [
+        "micro-memora",
+        "Micro Memora",
+        "offline semantic retrieval",
+        "локальный семантический поиск"
+      ],
+      "dependsOn": [],
+      "downstreamConsumers": []
+    },
+    {
       "name": "micro-trainer",
       "path": "micro-trainer",
       "baseBranch": "main",

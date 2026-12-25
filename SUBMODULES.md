@@ -24,6 +24,7 @@ Operational metadata lives in [submodules.manifest.json](/Users/microwavedev/wor
 | apiDoc template, API docs template, generated docs UI, docs theme | `apidoc-template` | HTML/CSS/JS template used by generated API documentation. |
 | apiDoc TypeScript plugin, `@apiInterface`, API docs parsing, generated API schema parsing | `apidoc-plugin-ts` | TypeScript parser/plugin support for API documentation generation. |
 | beauty bot, salon booking | `beauty-bot` | Private Telegram booking project. |
+| micro-memora, Micro Memora, offline semantic retrieval, локальный семантический поиск | `micro-memora` | Planned Rust library for ranking local documents. |
 | micro-trainer, Micro Trainer, Memora Live, тренажёр интервью | `micro-trainer` | Cross-platform desktop client for interview practice and recording. |
 | турнир на ставках, bet.settled, bet.rollback | `igame-app` | Tournament leaderboard. |
 
@@ -243,6 +244,11 @@ Operational metadata lives in [submodules.manifest.json](/Users/microwavedev/wor
 
 - Private submodule. Access is required to initialize it.
 - Commit and push directly to `dev` without pull requests. Follow `beauty-bot/AGENTS.md` and the project plan in `beauty-bot/README.md`.
+
+### `micro-memora`
+
+- Independent offline search library for Rust. See [local instructions](micro-memora/AGENTS.md) and [retrieval plan](micro-memora/docs/plan.md). Open PRs against `main`.
+- Keep Live UI, GPT and library sync in Micro Trainer. The Memora server is a separate optional checkout. Add the build dependency to the manifest when Micro Trainer consumes a pinned library revision.
 
 ### `micro-trainer`
 
