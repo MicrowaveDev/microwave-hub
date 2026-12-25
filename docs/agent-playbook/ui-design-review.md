@@ -57,6 +57,15 @@ Start with reading order and group related items by proximity. Use consistent al
 
 Use semantic controls with accessible names, roles and states. Check logical focus order and announcements for errors and asynchronous updates. Support text enlargement, sufficient contrast, usable touch targets and reduced motion where applicable. Test important distinctions without color. Check right-to-left layouts when supported.
 
+### Inspect the whole screen before approving individual controls
+
+Review the first working layout while it is still cheap to change. Repeat after adding features. For visual work, open the rendered screen at its intended size with the pointer away from controls. Inspect hover separately.
+
+1. **Compare like with like.** Put the current screen beside the agreed reference at the same size, theme and state. If there is no reference, use the previous implementation or the stated task. Identify newly competing actions, missing context and deliberate deviations. Keep earlier feedback in scope.
+2. **Read it cold.** Without the developer's explanation, name what draws the eye first, what the user can do now and what happens next. If several elements compete, defer decisions that only matter later. Keep consequential warnings visible at the point of decision. Check whether a returning user can skip setup.
+3. **Trace alignment.** Follow the leading and trailing edges through headings, fields and actions. Inspect internal padding, baseline, icon spacing and the gap between groups. Check for an isolated button pushed to one side by inherited styles, a detached disclosure icon or a control that touches its border. Compare equivalent controls on adjacent screens.
+4. **Review the result again.** For each material mismatch, fix and recapture it or explain the unresolved difference. During a review-only task, report the mismatch and proposed correction. Passing interaction tests and a lack of overflow do not establish visual quality.
+
 ## 3. Review the transitions
 
 Run the relevant checks in the real component. Compare before and after at the same size. For small changes, focus on the affected control, its neighbors and the closest failure path.
@@ -70,7 +79,7 @@ Run the relevant checks in the real component. Compare before and after at the s
 
 ## 4. Give the reviewer a concrete assignment
 
-> Review [flow] as [user] trying to [outcome]. Start at [smallest supported size] with [missing prerequisite]. Try [normal action], [interruption] and [recovery]. Verify [what must remain stable]. Use [local test command or evidence]. Report the highest-impact defect first, its reproduction, expected and actual behavior, and the smallest fix. Identify which claims the evidence cannot establish.
+> Review [flow] as [user] trying to [outcome]. Compare the rendered screen with [reference or stated goal]. Identify the first thing you notice and which decisions could wait. Start at [smallest supported size] with [missing prerequisite]. Try [normal action], [interruption] and [recovery]. Verify [what must remain stable]. Use [local test command or evidence]. Report the highest-impact defect first, its reproduction, expected and actual behavior, and the smallest fix. Identify which claims the evidence cannot establish.
 
 Prioritize misleading outcomes, privacy and lost work, then blocked tasks and accessibility, then visual polish. For repeatable failures add a focused regression assertion to the existing suite. Measure positions for layout shifts and inspect rendered pixels for clipping. A viewport overflow check alone misses a highlight clipped inside its parent.
 
