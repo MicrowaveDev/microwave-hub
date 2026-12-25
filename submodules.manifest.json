@@ -467,6 +467,28 @@
       ],
       "dependsOn": [],
       "downstreamConsumers": []
+    },
+    {
+      "name": "micro-trainer",
+      "path": "micro-trainer",
+      "baseBranch": "main",
+      "pushPolicy": "pull_request",
+      "compareBase": "main",
+      "pointerUpdatePolicy": "manual_after_base_branch_update",
+      "packageManager": null,
+      "installCommand": null,
+      "quickVerifyCommand": "git diff --check",
+      "fullVerifyCommand": null,
+      "localInstructions": "micro-trainer/AGENTS.md",
+      "keywords": [
+        "micro-trainer",
+        "Micro Trainer",
+        "Memora Live",
+        "interview desktop",
+        "тренажёр интервью"
+      ],
+      "dependsOn": [],
+      "downstreamConsumers": []
     }
   ]
 }

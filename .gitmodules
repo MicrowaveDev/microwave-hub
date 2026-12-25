@@ -51,3 +51,7 @@
 	path = igame-app
 	url = git@github.com:MicrowaveDev/igame-app.git
 	branch = main
+[submodule "micro-trainer"]
+	path = micro-trainer
+	url = git@github.com:MicrowaveDev/micro-trainer.git
+	branch = main

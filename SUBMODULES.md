@@ -24,6 +24,7 @@ Operational metadata lives in [submodules.manifest.json](/Users/microwavedev/wor
 | apiDoc template, API docs template, generated docs UI, docs theme | `apidoc-template` | HTML/CSS/JS template used by generated API documentation. |
 | apiDoc TypeScript plugin, `@apiInterface`, API docs parsing, generated API schema parsing | `apidoc-plugin-ts` | TypeScript parser/plugin support for API documentation generation. |
 | beauty bot, salon booking | `beauty-bot` | Private Telegram booking project. |
+| micro-trainer, Micro Trainer, Memora Live, тренажёр интервью | `micro-trainer` | Cross-platform desktop client for interview practice and recording. |
 | турнир на ставках, bet.settled, bet.rollback | `igame-app` | Tournament leaderboard. |
 
 ## Detailed Notes
@@ -242,6 +243,11 @@ Operational metadata lives in [submodules.manifest.json](/Users/microwavedev/wor
 
 - Private submodule. Access is required to initialize it.
 - Commit and push directly to `dev` without pull requests. Follow `beauty-bot/AGENTS.md` and the project plan in `beauty-bot/README.md`.
+
+### `micro-trainer`
+
+- Open-source desktop interview client. Memora is a separate knowledge service.
+- Follow [local instructions](micro-trainer/AGENTS.md) and [the implementation plan](micro-trainer/docs/plan.md). Open PRs against `main`.
 
 ### `igame-app`
 
