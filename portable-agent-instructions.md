@@ -43,7 +43,7 @@ Supplemental docs:
 ## Code Quality
 
 - Use `data-testid` for E2E selectors.
-- For meaningful UI-state changes, capture or review the key screens and states before calling the work complete.
+- For UI design, implementation and review, use the [UI design and review guide](docs/agent-playbook/ui-design-review.md) when available. Before layout, identify the user's next action and the result it promises. Inspect the implemented states and transitions, including what must stay stable, and report unverified behavior.
 - When removing or replacing a feature, scan for dead code and stale references in tests, CSS, locale keys, and helper functions.
 - Before reading E2E screenshots or other large captures with the image tool, downscale them with `npm run shrink:screenshots -- <path>` (or call `bash/shrink-screenshots.sh` directly). The many-image request cap is 2000px on the longest edge; reading raw captures eventually trips it and forces a new session. The helper prints the shrunk paths to stdout, ready to feed straight into Read calls.
 
