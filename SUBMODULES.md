@@ -247,7 +247,7 @@ Operational metadata lives in [submodules.manifest.json](/Users/microwavedev/wor
 
 ### `micro-memora`
 
-- Independent offline search library for Rust. See [local instructions](micro-memora/AGENTS.md) and [retrieval plan](micro-memora/docs/plan.md). Open PRs against `main`.
+- Offline Rust search library. Run Cargo checks per the manifest. The model comparison requires explicit local files. See [local instructions](micro-memora/AGENTS.md) and [retrieval plan](micro-memora/docs/plan.md). Open PRs against `main`.
 - Keep Live UI, GPT and library sync in Micro Trainer. The Memora server is a separate optional checkout. Add the build dependency to the manifest when Micro Trainer consumes a pinned library revision.
 
 ### `micro-trainer`
