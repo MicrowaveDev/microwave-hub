@@ -85,6 +85,8 @@ Supplemental docs:
 
 ## Git Safety
 
+- Keep temporary worktrees and build outputs in a task-specific scratch directory outside the user's project list. Record which paths the task created. At handoff remove those no longer needed, including after a cancelled task, once their contents are safe. Check for active users, Git changes, untracked and ignored data, nested repositories, dependent links and commits without a surviving ref. Preserve anything unique. Remove clean linked worktrees with `git worktree remove`, children first, without force. Keep branches. Report anything retained and why.
+
 - Respect the repo's documented branch model. Do not invent a default branch naming scheme when the repo already defines one.
 - If pull, rebase, or push fails, do not stop at the first error by default. Protect local work, fetch, apply the documented sync flow, resolve conflicts, and retry.
 - Never use destructive cleanup commands such as `git reset --hard`, `git checkout --`, `git restore`, or `git clean` unless the user explicitly asked for them.

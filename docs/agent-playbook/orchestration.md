@@ -63,6 +63,12 @@ Apply the product's authorization and recovery rules. Assign a single operator a
 
 Prepare only requests whose prerequisites are known. Before each batch check unique calls, retries, outstanding reservations and worst-case cost against every remaining limit. Stop at the first limit or applicable stop condition. Reconcile usage, registration and effects before continuing. Resolve uncertain outcomes through the documented read-only recovery path. Never retry a charge just because a response is missing.
 
+## Release temporary workspaces
+
+The coordinator owns cleanup. Record task-created paths at dispatch and have workers identify processes, shared dependencies and files needed after their session. Prefer one scratch root outside the user’s workspace. Reuse an existing checkout when read-only work permits.
+
+After verification and before handoff, stop only task-owned test processes. Check `git worktree list --porcelain`, `git status --porcelain --ignored`, nested trees, retained refs and downstream paths. Save unique results in their intended location. Remove unused clean worktrees with `git worktree remove` from the owning repository, deepest first. Keep branches and any directory with unresolved ownership or active consumers. Verify the remaining list and record paths that must stay. Never delete by name pattern or force past Git protections.
+
 ## Handoff
 
 Update the plan as work proceeds. A compact entry is enough.
