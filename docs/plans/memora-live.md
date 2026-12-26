@@ -1,5 +1,7 @@
 # Micro Trainer — план разработки
 
+[Проверка на частном интервью](private-interview-replay.md) — локальные прогоны по расшифровке и звуку, оценка точности, разбор ошибок и проверка исправлений.
+
 [Актуальный документ в репозитории Micro Trainer](https://github.com/MicrowaveDev/micro-trainer/blob/main/docs/plan.md) · [Локальная копия](../../micro-trainer/docs/plan.md)
 
 ## Первая параллельная реализация
