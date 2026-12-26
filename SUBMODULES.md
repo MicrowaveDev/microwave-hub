@@ -277,6 +277,6 @@ Operational metadata lives in [submodules.manifest.json](/Users/microwavedev/wor
 
 ## Optional repositories
 
-These independent, ignored checkouts have no hub gitlinks. Standard setup and pointer updates skip them. With access, clone the private career-workspace repository recursively into `career-workspace/` and open that directory as a standalone project. The public CLI lives at `career-workspace/career-agent/`. For Materials use a sibling `memora/` checkout of MicrowaveDev/memora with the Materials CLI available (currently on `codex/materials-library`). Its base remains main.
+These independent, ignored checkouts have no hub gitlinks. Standard setup and pointer updates skip them. With access, clone the private career-workspace repository recursively into `career-workspace/` and open that directory as a standalone project. The public CLI lives at `career-workspace/career-agent/`. For Materials use a sibling `memora/` checkout of MicrowaveDev/memora with the Materials CLI available on `main`.
 
 Use `npm run task:context -- --skip-pull <path>` for these checkouts. Follow the private README to restore local data and provision the isolated service. Use `npm run career:contacts -- setup` to check CLI readiness. Use `career:validate`, `career:memory:build`, `career:memory:start`, `career:memory:diff`, `career:memory:sync` and `career:memory:test` via npm. Only sync reviewed material. Search with `npm run career:search -- "query"`. Search and sync use an external embeddings provider. Never put personal data in hub commits, issues or logs.
