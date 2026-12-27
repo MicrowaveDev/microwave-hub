@@ -20,7 +20,8 @@
       "bash/pending-prs.sh",
       "bash/prepare-pointer-updates.sh",
       "bash/verify-backpack-core-consumers.sh",
-      "bash/verify-helpers.sh"
+      "bash/verify-helpers.sh",
+      "bash/verify-app-master.mjs"
     ]
   },
   "optionalRepositories": [
@@ -115,7 +116,9 @@
         "google places refresh",
         "local food finder"
       ],
-      "dependsOn": [],
+      "dependsOn": [
+        "app-master"
+      ],
       "downstreamConsumers": []
     },
     {
@@ -444,7 +447,9 @@
         "beauty-bot",
         "salon booking"
       ],
-      "dependsOn": [],
+      "dependsOn": [
+        "app-master"
+      ],
       "downstreamConsumers": []
     },
     {
@@ -510,6 +515,30 @@
       ],
       "dependsOn": [],
       "downstreamConsumers": []
+    },
+    {
+      "name": "app-master",
+      "path": "app-master",
+      "baseBranch": "main",
+      "pushPolicy": "direct_to_base",
+      "compareBase": "main",
+      "pointerUpdatePolicy": "manual_after_base_branch_update",
+      "packageManager": "npm",
+      "installCommand": "npm ci",
+      "quickVerifyCommand": "npm test",
+      "fullVerifyCommand": "npm test && npm pack --dry-run",
+      "localInstructions": "app-master/AGENTS.md",
+      "keywords": [
+        "app-master",
+        "MCP scenarios",
+        "dialogue fixtures",
+        "offline replay"
+      ],
+      "dependsOn": [],
+      "downstreamConsumers": [
+        "beauty-bot",
+        "geesome-locals"
+      ]
     }
   ]
 }

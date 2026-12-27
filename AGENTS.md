@@ -66,6 +66,7 @@ Do not read every submodule doc up front. Route first, then load only the repo i
 - Prefer [submodules.manifest.json](/Users/microwavedev/workspace/microwave-hub/submodules.manifest.json) over ad hoc discovery for branch policy, install commands, and validation commands.
 - If more than one repo is involved, state the intended dependency order before editing and update dependency repos first.
 - Respect manifest dependencies when sequencing work. In particular:
+  - `app-master` before `beauty-bot` and `geesome-locals` for shared scenario changes. Follow the [scenario playbook](docs/agent-playbook/llm-scenarios.md) and run `npm run verify:app-master`.
   - `geesome-libs` before `geesome-ui` or `geesome-node`
   - `geesome-ui` before `geesome-node` when both are involved
 
@@ -114,6 +115,7 @@ When the active request matches one of the patterns below, load and follow the l
 
 ## Current Submodules
 
+- `app-master`
 - `psycho-game`
 - `geesome-node`
 - `geesome-locals`

@@ -59,3 +59,7 @@
 	path = micro-memora
 	url = git@github.com:MicrowaveDev/micro-memora.git
 	branch = main
+[submodule "app-master"]
+	path = app-master
+	url = https://github.com/MicrowaveDev/app-master.git
+	branch = main
