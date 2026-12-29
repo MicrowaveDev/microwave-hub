@@ -46,5 +46,5 @@ for (const project of consumers) run(project, 'run', 'test:scenarios')
 
 for (const { name, reactMock } of previews) run(join(name, reactMock.directory), 'run', 'build')
 execFileSync(process.execPath, ['bash/check-react-mocks.mjs'], { cwd: root, stdio: 'inherit' })
-execFileSync(process.execPath, ['--test', 'test/mock-mobile.mjs'], { cwd: join(root, 'beauty-bot'), stdio: 'inherit' })
+execFileSync(process.execPath, ['--test', 'test/mock-mobile.mjs', 'test/mock-studio.mjs'], { cwd: join(root, 'beauty-bot'), stdio: 'inherit' })
 execFileSync(process.execPath, ['check.mjs'], { cwd: join(root, 'geesome-locals/docs/redesign'), stdio: 'inherit' })

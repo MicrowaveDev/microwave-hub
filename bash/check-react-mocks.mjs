@@ -77,6 +77,7 @@ try {
     const prod = await graph([resolve(path, reactMock.appEntry)])
     const mock = await graph(reactMock.entries.map(file => resolve(dir, file)))
     assert.ok(mock.imports.includes(pkg + '/react'), path + ' needs preview runtime')
+    assert.ok(mock.imports.includes(pkg + '/studio'), path + ' needs shared Review Studio')
     for (const file of prod.files)
       assert.ok(!file.startsWith(reactMock.directory + '/'), 'Preview leaks into application: ' + file)
     for (const dep of prod.imports)

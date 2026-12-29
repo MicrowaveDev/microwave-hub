@@ -34,6 +34,18 @@
         "package.json",
         "npm run find:repos"
       ]
+    },
+    {
+      "id": "app-master-prototype",
+      "triggers": [
+        "сначала хочу посмотреть моки",
+        "сделай макеты по описанию проекта",
+        "создай React-моки",
+        "create a React prototype from a brief"
+      ],
+      "repo": "app-master",
+      "firstCommand": "npm run task:context -- app-master",
+      "forbiddenBeforeRoute": []
     }
   ]
 }

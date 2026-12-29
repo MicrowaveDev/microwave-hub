@@ -21,6 +21,7 @@
       "bash/prepare-pointer-updates.sh",
       "bash/verify-backpack-core-consumers.sh",
       "bash/verify-helpers.sh",
+      "bash/verify-studio.mjs",
       "bash/verify-app-master.mjs"
     ]
   },
@@ -451,7 +452,8 @@
         "directory": "mocks",
         "appEntry": "web/src/main.jsx",
         "entries": [
-          "src/main.jsx"
+          "src/main.jsx",
+          "src/studio.jsx"
         ],
         "shared": [
           "web/src/components/"
@@ -558,7 +560,10 @@
         "dialogue fixtures",
         "offline replay",
         "React mocks",
-        "React-моки"
+        "React-моки",
+        "Review Studio",
+        "new React application",
+        "приложение по описанию"
       ],
       "dependsOn": [],
       "downstreamConsumers": [

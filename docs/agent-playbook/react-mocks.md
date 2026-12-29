@@ -4,6 +4,25 @@ Read [UI review](ui-design-review.md) and the target project's instructions firs
 [App Master](../../app-master/README.md) provides the offline React host and network
 hooks. [Dialogue replay](llm-scenarios.md) exercises the service boundary separately.
 
+## New repository from a brief
+
+Follow [From a brief](../../app-master/playbooks/from-brief.md) with
+[the reference project](../../app-master/examples/reference-app/README.md).
+In an empty repository start with the product brief, screen map and an interactive
+vertical slice. Use the reviewed App Master gitlink from this hub. For a standalone
+repository use the HTTPS archive pin shown below instead of the example's local
+file dependency. Create a project-local AGENTS.md with install, build, review,
+failure cases and verification commands. No generator or remote service is required.
+
+Use Studio to review synthetic data. Only the owner confirms a revision. Record
+owner feedback separately from automated findings and never treat imported JSON
+as approval. To compare versions or mock and product, use the [comparison
+runner](../../app-master/examples/compare/README.md) with the same scenario,
+data, locale and dimensions. Freeze the reviewed baseline before editing.
+Preserve an explicit owner decision outside disposable browser storage.
+[Independent MCP review](../../app-master/plans/independent-review-mcp.md)
+is a proposed separate project.
+
 ## Working loop
 
 1. Choose a user goal, role, start screen, success state and recoverable failure.
@@ -76,3 +95,24 @@ add reactMock with its directory, appEntry, entries and shared prefixes, and
 extend the browser checks. The graph check uses the Locals esbuild installation
 and follows local JS imports with external packages. Maintain resolver aliases
 when changing the build. Only the pure /action entry is allowed in product UI.
+
+## Studio release checks
+
+The Beauty review entry is mocks/studio.html. The regular preview stays in
+mocks/index.html. Locals embeds the shared Studio in its standalone artifact.
+Check both with npm run verify:app-master. For Studio changes also run the
+following from the hub after installing the matching Playwright Chromium
+in each example.
+
+```sh
+npm --prefix app-master/examples/reference-app ci
+npm --prefix app-master/examples/compare ci
+node bash/verify-studio.mjs
+```
+
+The example suite exercises the Studio bridge, comments and owner decisions
+in a disposable synthetic project. It checks matching pages and an intentional
+visual regression. For any product comparison provide a cases file with
+a unique visible readiness selector for each state. Never approve a live
+development server revision, update a baseline on failure or infer user
+acceptance from a successful comparison.

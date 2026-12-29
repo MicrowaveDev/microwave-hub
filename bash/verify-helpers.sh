@@ -23,6 +23,8 @@ node --test "$ROOT_DIR/bash/test-context-strategy-collector.mjs" >/dev/null
 node --test "$ROOT_DIR/bash/test-weekly-context-regression.mjs" >/dev/null
 route="$(node "$ROOT_DIR/bash/resolve-agent-route.mjs" --prompt 'Run the production image-description queue for July')"
 [[ "$route" == "npm run task:context -- artist-helper" ]]
+route="$(node "$ROOT_DIR/bash/resolve-agent-route.mjs" --prompt 'Новое приложение, сначала хочу посмотреть моки')"
+[[ "$route" == "npm run task:context -- app-master" ]]
 route="$(node "$ROOT_DIR/bash/resolve-agent-route.mjs" --prompt 'Refactor a small parser')"
 [[ "$route" == "no-exact-route" ]]
 printf '%s' '{"prompt":"Run the production image-description queue","actions":[{"command":"npm run task:context -- artist-helper"}]}' \
