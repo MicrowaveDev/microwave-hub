@@ -27,6 +27,12 @@ is a proposed separate project.
 
 ## Working loop
 
+Apply the [Studio boundary](../../app-master/playbooks/from-brief.md#keep-review-controls-outside-the-product-ui)
+to new and existing previews. Keep simulated role changes and other review tools
+in the shell. Use scenario links for standalone previews. Run the
+[interactive mock check](../../app-master/playbooks/ui-checks.md#review-an-interactive-mock)
+on both entry points, including menus and dialogs.
+
 1. Choose a user goal, role, start screen, success state and recoverable failure.
    Record the screen IDs in the project's preview registry. Include empty, pending,
    permission, conflict and retry states where relevant. Use synthetic data only.
