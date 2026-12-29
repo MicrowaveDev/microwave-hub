@@ -8,8 +8,10 @@ hooks. [Dialogue replay](llm-scenarios.md) exercises the service boundary separa
 
 Follow [From a brief](../../app-master/playbooks/from-brief.md) with
 [the reference project](../../app-master/examples/reference-app/README.md).
-In an empty repository start with the product brief, screen map and an interactive
-vertical slice. Use the reviewed App Master gitlink from this hub. For a standalone
+For a new product or redesign, start with the brief and screen map. Compare
+two or three distinct compositions of the same key screens when the direction
+is open. Follow the [independent review and selection process](../../app-master/playbooks/ui-design-review.md)
+before expanding the chosen direction. Use the reviewed App Master gitlink from this hub. For a standalone
 repository use the HTTPS archive pin shown below instead of the example's local
 file dependency. Create a project-local AGENTS.md with install, build, review,
 failure cases and verification commands. No generator or remote service is required.
