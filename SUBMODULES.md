@@ -10,8 +10,8 @@ Operational metadata lives in [submodules.manifest.json](/Users/microwavedev/wor
 | --- | --- | --- |
 | therapy app, bot journal, check-ins, therapist cabinet, Telegram mini app, visual novel engine | `psycho-game` | This repo combines the game engine and the Bot Journal web platform. |
 | GeeSome node, IPFS node, storage node, GeeSome API, static site generator, groups, posts | `geesome-node` | Backend node for file storage, social features, APIs, and generated sites. |
-| App Master, shared MCP scenario runner, fixture selection, dialogue replay | `app-master` | Shared Node test library. Product-specific cases belong in their consumers. |
-| Porto food places, opening hours, Google Places refresh, local food finder | `geesome-locals` | Vue + Express app for checking which places are open, with Google Places refresh support. |
+| App Master, React mocks, React-моки, shared MCP scenario runner, fixture selection, dialogue replay | `app-master` | Offline scenarios and browser-safe React preview core. Product-specific cases belong in their consumers. |
+| Porto food places, opening hours, Google Places refresh, local food finder | `geesome-locals` | React + Express app for checking which places are open, with Google Places refresh support. |
 | GeeSome shared IPFS helpers, trie, PGP, IPLD helpers | `geesome-libs` | Shared low-level library code used by the GeeSome stack. |
 | artist posting tool, social publishing, Tumblr, Twitter, Bluesky, creator panel | `geesome-artist` | Social-posting oriented app/server with integrations for multiple networks. |
 | GeeSome frontend, old Vue UI package, parcel build, published UI package | `geesome-ui` | Packaged frontend/UI layer for GeeSome clients. |
@@ -59,6 +59,8 @@ Operational metadata lives in [submodules.manifest.json](/Users/microwavedev/wor
   - `index.ts`
 
 ### `app-master`
+
+For mock-first UI development, see [React mocks](docs/agent-playbook/react-mocks.md).
 
 Use [App Master](app-master/README.md) for shared scenario tools, fixture matching, bounded tool execution and offline reports. Read its [instructions](app-master/AGENTS.md) and the [scenario playbook](docs/agent-playbook/llm-scenarios.md). Run `npm run verify:app-master` after updating both consumers.
 

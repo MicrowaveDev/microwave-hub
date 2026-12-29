@@ -101,6 +101,20 @@
     {
       "name": "geesome-locals",
       "path": "geesome-locals",
+      "reactMock": {
+        "directory": "docs/redesign",
+        "appEntry": "src/main.jsx",
+        "entries": [
+          "app.jsx",
+          "review.jsx"
+        ],
+        "shared": [
+          "src/ui/places/",
+          "src/ui/recipes/",
+          "src/ui/saved/",
+          "src/ui/review/"
+        ]
+      },
       "baseBranch": "main",
       "pushPolicy": "direct_to_base",
       "compareBase": "main",
@@ -433,6 +447,16 @@
     {
       "name": "beauty-bot",
       "path": "beauty-bot",
+      "reactMock": {
+        "directory": "mocks",
+        "appEntry": "web/src/main.jsx",
+        "entries": [
+          "src/main.jsx"
+        ],
+        "shared": [
+          "web/src/components/"
+        ]
+      },
       "baseBranch": "dev",
       "pushPolicy": "direct_to_base",
       "compareBase": "dev",
@@ -532,7 +556,9 @@
         "app-master",
         "MCP scenarios",
         "dialogue fixtures",
-        "offline replay"
+        "offline replay",
+        "React mocks",
+        "React-моки"
       ],
       "dependsOn": [],
       "downstreamConsumers": [

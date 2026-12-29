@@ -4,7 +4,7 @@ Start with `npm run task:context -- app-master` for changes shared by multiple p
 
 ## Run locally
 
-Initialize the app-master submodule and the consumers listed in its manifest entry. Use Node 22 and run `npm ci` in each initialized project. At the hub root, `npm run verify:app-master` checks the pinned revision, lock integrity and installed dependencies, then runs the library tests and each consumer's `npm run test:scenarios`. This gate uses synthetic data without provider credentials. It does not need an archive. Run the private archive checks separately in their owning project.
+Initialize the app-master submodule and the consumers listed in its manifest entry. Use Node 22 and run `npm ci` in each initialized project. At the hub root, `npm run verify:app-master` checks the pinned revision, lock integrity and installed dependencies, then runs the library tests and each consumer's `npm run test:scenarios`. This gate uses synthetic data without provider credentials. It does not need an archive. For the React gate, also install both previews and Chromium as described in [React mocks](react-mocks.md). Run the private archive checks separately in their owning project.
 
 ## Add a scenario
 

@@ -19,7 +19,9 @@ const gitlink = execFileSync('git', ['-C', root, 'rev-parse', ':app-master'], {e
 assert.equal(sha, gitlink, 'Stage the intended app-master pointer in the hub before verifying')
 const url = 'https://codeload.github.com/MicrowaveDev/app-master/tar.gz/' + sha
 assert.ok(consumers.length, 'No scenario consumers registered')
-for (const project of consumers) {
+const previews = repos.filter(item => item.reactMock)
+for (const item of previews) assert.ok(consumers.includes(item.name))
+for (const project of [...consumers, ...previews.map(item => join(item.name, item.reactMock.directory))]) {
   const dir = join(root, project)
   const lock = json(join(dir, 'package-lock.json')).packages
   const dep = 'node_modules/' + name
@@ -41,3 +43,8 @@ function run(project, ...args) {
 }
 run('app-master', 'test')
 for (const project of consumers) run(project, 'run', 'test:scenarios')
+
+for (const { name, reactMock } of previews) run(join(name, reactMock.directory), 'run', 'build')
+execFileSync(process.execPath, ['bash/check-react-mocks.mjs'], { cwd: root, stdio: 'inherit' })
+execFileSync(process.execPath, ['--test', 'test/mock-mobile.mjs'], { cwd: join(root, 'beauty-bot'), stdio: 'inherit' })
+execFileSync(process.execPath, ['check.mjs'], { cwd: join(root, 'geesome-locals/docs/redesign'), stdio: 'inherit' })
