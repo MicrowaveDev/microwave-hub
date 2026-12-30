@@ -33,6 +33,8 @@ Operational metadata lives in [submodules.manifest.json](/Users/microwavedev/wor
 
 ### `psycho-game`
 
+- Commit and push directly to `dev` without pull requests. The owner merges into `main` when ready.
+
 - Primary role: combined repo for a visual novel engine and the Bot Journal therapy platform.
 - Strong signals:
   - Express API
@@ -40,7 +42,7 @@ Operational metadata lives in [submodules.manifest.json](/Users/microwavedev/wor
   - Telegram Mini App auth
   - check-ins, therapist/admin flows, E2EE journal features
 - Read first:
-  - [psycho-game/CLAUDE.md](/Users/microwavedev/workspace/microwave-hub/psycho-game/CLAUDE.md)
+  - [psycho-game/AGENTS.md](/Users/microwavedev/workspace/microwave-hub/psycho-game/AGENTS.md)
 
 ### `geesome-node`
 
