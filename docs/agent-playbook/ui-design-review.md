@@ -10,7 +10,7 @@ Before proposing or editing even a single control, run
 `npm run ui:context -- settings` for a preference or its summary. Substitute
 `navigation` for routes and Back, `forms` for input and steps, `help` for
 explanatory copy, `layout` for hierarchy and sizing, or `mocks` for previews.
-Select one topic per call. Both UI commands print offline excerpts from the
+Select one topic per call. Read each UI command separately and in full. Combining it with task:context or filtering through head can hide the relevant check. Both UI commands print offline excerpts from the
 checked-out App Master playbooks. They cannot inspect the product or run tests.
 
 Use the product's flow docs, decision records and regression tests to identify
@@ -30,7 +30,7 @@ findings. Label self-checks and record missing independent coverage.
 ## Check the result and hand off
 
 Run `npm run ui:review -- settings` (substitute the selected topic) for the
-second pass. Apply the [checks](../../app-master/playbooks/ui-checks.md) on
+second pass, including the final self-check of a proposal. Apply the [checks](../../app-master/playbooks/ui-checks.md) on
 the actual surface and run the project's relevant tests. Return **local
 decisions** with sources and **observations or gaps** for each affected flow.
 Use the [handoff template](../../app-master/playbooks/ui-templates.md#second-pass-and-handoff)
