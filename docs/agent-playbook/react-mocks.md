@@ -1,6 +1,7 @@
 # Building applications from React mocks
 
-Read [UI review](ui-design-review.md) and the target project's instructions first.
+After task context, follow [UI review](ui-design-review.md) and run
+`npm run ui:context -- mocks` from the hub. Check the target project's decisions.
 [App Master](../../app-master/README.md) provides the offline React host and network
 hooks. [Dialogue replay](llm-scenarios.md) exercises the service boundary separately.
 
@@ -8,10 +9,9 @@ hooks. [Dialogue replay](llm-scenarios.md) exercises the service boundary separa
 
 Follow [From a brief](../../app-master/playbooks/from-brief.md) with
 [the reference project](../../app-master/examples/reference-app/README.md).
-For a new product or redesign, start with the brief and screen map. Compare
-two or three distinct compositions of the same key screens when the direction
-is open. Follow the [independent review and selection process](../../app-master/playbooks/ui-design-review.md)
-before expanding the chosen direction. Use the reviewed App Master gitlink from this hub. For a standalone
+Use the [design guide](../../app-master/playbooks/ui-design-review.md) for
+composition, independent review and selection before expanding the slice.
+Use the reviewed App Master gitlink from this hub. For a standalone
 repository use the HTTPS archive pin shown below instead of the example's local
 file dependency. Create a project-local AGENTS.md with install, build, review,
 failure cases and verification commands. No generator or remote service is required.
@@ -46,8 +46,9 @@ on both entry points, including menus and dialogs.
    cancellable reads and saves. Bind navigation and simulated roles locally.
    Keep the preview isolated from real accounts, tokens, MCP writes and analytics.
 4. Hand off a runnable preview, stable screen links, target widths and synthetic
-   steps. Have an independent agent review the actual screens and keyboard, loading,
-   retry, reset and back behavior. Capture owner edits against the screen ID.
+   fixtures. After unaided impressions, run `npm run ui:review -- mocks` from
+   the hub. Record observations or gaps for both entry points against local
+   decisions. Capture owner edits against the screen ID.
    Apply text changes deliberately in the localized product source. Record explicit
    approval before treating a screen as approved. A test pass is technical evidence.
 5. Connect the approved view to the real controller. Recheck access, disabled states,

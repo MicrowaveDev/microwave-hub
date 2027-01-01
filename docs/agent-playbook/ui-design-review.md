@@ -1,26 +1,45 @@
 # Designing and reviewing interfaces
 
-Start with the [App Master design and review guide](../../app-master/playbooks/ui-design-review.md).
-It covers new designs, targeted fixes, and review-only work. Read it before
-proposing layouts and again on the rendered result. Use the product's local
-instructions for supported runtimes, design tokens, fixtures, and test commands.
+## Select the product and topic
 
-- [Interface checks](../../app-master/playbooks/ui-checks.md) cover hierarchy, copy, accessibility, transitions, and retained state.
-- [Brief and review templates](../../app-master/playbooks/ui-templates.md) include separate visual and usability assignments.
-- [React mocks in this hub](react-mocks.md) covers preview wiring and verification for registered consumers.
+As coordinator or implementer, run `npm run task:context -- <repo>` in the hub for the product that owns
+the flow. For a new React app from a brief start with `app-master`. Follow
+[React mocks](react-mocks.md) for preview paths and consumer verification.
 
-For changes to settings or explanatory text, include the
-[help-closed check](../../app-master/playbooks/ui-checks.md#give-each-control-a-reason-to-be-here)
-after the unaided first pass. Check both first use and return with saved settings.
-Record what the reviewer thought was active and what they tried first.
+Before proposing or editing even a single control, run
+`npm run ui:context -- settings` for a preference or its summary. Substitute
+`navigation` for routes and Back, `forms` for input and steps, `help` for
+explanatory copy, `layout` for hierarchy and sizing, or `mocks` for previews.
+Select one topic per call. Both UI commands print offline excerpts from the
+checked-out App Master playbooks. They cannot inspect the product or run tests.
 
-For a new visual direction, compare the same tasks on a small set of screens
-before expanding. Preserve the existing version for comparison. Give independent
-reviewers the goal, starting state, supported sizes, and a runnable revision.
-Keep proposed solutions and earlier verdicts out of their first pass. Return
-evidence and unresolved choices to the owner.
+Use the product's flow docs, decision records and regression tests to identify
+accepted behavior, its rationale and the check that protects it. Flag missing
+or conflicting decisions and distinguish pending changes. Use local runtime,
+fixture and verification instructions. For broader work follow the
+[design guide](../../app-master/playbooks/ui-design-review.md).
 
-When handing off outside the hub or without initialized submodules, include the
-[standalone guide](https://github.com/MicrowaveDev/app-master/blob/9a5ddea6c38e0c040b681b535ef0059275e1052b/playbooks/ui-design-review.md)
-and the affected user flows. Keep reusable rules in App Master and product-specific
+## Keep the first impression independent
+
+For independent review, send only the relevant
+[first pass assignment](../../app-master/playbooks/ui-templates.md#first-pass-assignments)
+and neutral materials for the affected task. Record each reviewer's unaided
+observations before sharing guidance, decisions, expected controls or earlier
+findings. Label self-checks and record missing independent coverage.
+
+## Check the result and hand off
+
+Run `npm run ui:review -- settings` (substitute the selected topic) for the
+second pass. Apply the [checks](../../app-master/playbooks/ui-checks.md) on
+the actual surface and run the project's relevant tests. Return **local
+decisions** with sources and **observations or gaps** for each affected flow.
+Use the [handoff template](../../app-master/playbooks/ui-templates.md#second-pass-and-handoff)
+to distinguish browser, native and comprehension evidence. Keep product
 evidence in the owning project.
+
+Outside the hub or without the submodule, give implementers and second-pass
+reviewers the affected flows and the
+[standalone guide](https://github.com/MicrowaveDev/app-master/blob/59cba2b2fb88d06fca2a943f42f701c2c089026f/playbooks/ui-design-review.md).
+With the matching package installed, use `app-master ui context <topic>` and
+`app-master ui review <topic>` with its bin directory on PATH. Otherwise
+include the relevant excerpts with the handoff.

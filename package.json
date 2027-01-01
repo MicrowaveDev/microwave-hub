@@ -20,6 +20,8 @@
     "status:all": "bash bash/status-all.sh",
     "repo:context": "bash bash/repo-context.sh",
     "task:context": "bash bash/task-context.sh",
+    "ui:context": "node app-master/planning/cli.js ui context",
+    "ui:review": "node app-master/planning/cli.js ui review",
     "route:agent": "node bash/resolve-agent-route.mjs",
     "validate:agent-route": "node bash/validate-agent-route-trace.mjs",
     "verify:instructions": "node bash/verify-instruction-contracts.mjs",

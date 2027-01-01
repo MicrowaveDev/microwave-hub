@@ -27,6 +27,13 @@ Use new sessions when requested. Use authorized subagents for bounded investigat
 
 Give each concurrent writer its own clean working tree at the agreed revision using the repo's permitted Git workflow. Check the actual product checkout inside a hub worktree. Do not assume submodules, ignored dependencies or private state are present or isolated. Preserve unrelated work. Never duplicate ledgers or copy secrets into task prompts.
 
+For UI work, give implementers the affected flows and [UI guide](ui-design-review.md).
+For independent reviewers, defer the full brief below. Send only the neutral
+[first pass assignment](../../app-master/playbooks/ui-templates.md#first-pass-assignments)
+and runnable materials first. Once impressions are recorded, share the guide,
+local decisions and expected checks for the second pass. Collect observations
+or explicit gaps per flow before integrating.
+
 Use this brief for each session.
 
 ```text

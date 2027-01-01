@@ -12,6 +12,10 @@ Use these commands when working from the hub root.
   - Run a read-only safety scan, print quick context, and load the complete repo-local instruction file once.
 - `npm run task:context -- --json geesome-ui`
   - Emit a machine-readable context contract with repo state, manifest commands, loaded instruction content and hash, plus `complete` and `truncated` fields. JSON mode never syncs.
+- `npm run ui:context -- settings`
+  - After task context, select offline [UI guidance](ui-design-review.md) before proposing a change.
+- `npm run ui:review -- settings`
+  - Print second-pass checks after recording unaided impressions.
 - `npm run route:agent -- --prompt "Run the production image-description queue for July"`
   - Resolve an exact workflow phrase to its mandatory first command. Add `--json` for route ID, matched trigger, repo, and forbidden pre-route probes.
 - `npm run validate:agent-route -- --input <trace.json>`
