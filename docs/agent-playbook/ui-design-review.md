@@ -21,6 +21,6 @@ Keep proposed solutions and earlier verdicts out of their first pass. Return
 evidence and unresolved choices to the owner.
 
 When handing off outside the hub or without initialized submodules, include the
-[standalone guide](https://github.com/MicrowaveDev/app-master/blob/3bebc20cfad3f1e5e8797fd363ccd4df191fb906/playbooks/ui-design-review.md)
+[standalone guide](https://github.com/MicrowaveDev/app-master/blob/9a5ddea6c38e0c040b681b535ef0059275e1052b/playbooks/ui-design-review.md)
 and the affected user flows. Keep reusable rules in App Master and product-specific
 evidence in the owning project.
