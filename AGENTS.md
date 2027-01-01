@@ -8,6 +8,15 @@ This repository is a coordination repo. Most implementation work belongs in subm
 
 Keep this file hub-specific and reasonably short. Put general agent behavior in [portable-agent-instructions.md](/Users/microwavedev/workspace/microwave-hub/portable-agent-instructions.md), and put product-specific workflow details in the nearest submodule-local `AGENTS.md` or `CLAUDE.md`.
 
+## UI tasks, including small proposals
+
+Follow the [UI guide](docs/agent-playbook/ui-design-review.md) for any interface change or review, even one label. Independent reviewers record unaided first impressions before receiving guidance or expected behavior.
+
+1. Run `npm run task:context -- <repo>` first. Then run `npm run ui:context -- <topic>` and check local product decisions. Choose settings, navigation, forms, help, layout or mocks.
+2. Before returning even a proposal, run `npm run ui:review -- <topic>`. Check the rendered flow when available. Report local decisions and observations with evidence or explicit gaps.
+
+Run each UI command in its own tool call. Read its full short output without head, tail or other filters. If truncated, rerun it separately.
+
 ## Instruction Order
 
 Use this precedence when working from the hub:
@@ -34,9 +43,6 @@ For non-trivial work and even small UI tasks:
 0. If the user says "production image-description queue", "image-description queue", or "image description subagents", route directly to `artist-helper` and run `npm run task:context -- artist-helper`. After that, read only `artist-helper/AGENTS.md` if the queue workflow is not already in context, then run the production wrapper it names. Do not read `portable-agent-instructions.md`, `SUBMODULES.md`, `package.json`, README files, run `npm run find:repos`, broad `rg`, or other routing probes for that workflow; `artist-helper/AGENTS.md` and the generated queue JSON are the sources of truth.
 0. If the user says "production Threads post suggestions queue", "Threads post suggestions queue", or the exact prompt "Run the production Threads post suggestions queue for this week; follow the repo queue instructions, open the local review page, and hand off QA counts.", route directly to `artist-helper` and run `npm run task:context -- artist-helper`. After that, read only `artist-helper/AGENTS.md` if the manual publish queue workflow is not already in context, then follow its Manual Publish Queue Flow. Do not read `portable-agent-instructions.md`, `SUBMODULES.md`, `package.json`, README files, run `npm run find:repos`, broad `rg`, or other routing probes for that workflow.
 1. Once you know which repo, run `npm run task:context -- <repo>` first. It bundles the safety scan, the manifest entry, and the repo-local instructions into one call. Do not re-read `AGENTS.md`, `portable-agent-instructions.md`, or `SUBMODULES.md` if they are already in your startup context — query the in-context copy first.
-   - For any UI proposal, change or review, even one label, follow the [UI guide](docs/agent-playbook/ui-design-review.md). Before proposing or editing, run `npm run ui:context -- <topic>` from the hub and check local product decisions. Choose `settings`, `navigation`, `forms`, `help`, `layout` or `mocks`.
-   - Run each UI command in its own tool call. Read its full short output without head, tail or other filters. If truncated, rerun it separately.
-   - Before handing off even a proposal, run `npm run ui:review -- <topic>`. Check the rendered flow when available. Report local decisions and observations with evidence or explicit gaps. Independent reviewers record unaided first impressions before either UI command or any expected behavior is shared.
 2. Route the request with [SUBMODULES.md](/Users/microwavedev/workspace/microwave-hub/SUBMODULES.md). If the keywords don't match, use `npm run find:repos -- <pattern>` instead of a hub-wide `rg .` — it scopes to known repo roots and avoids dumping unrelated submodule output into context.
 3. Open the target repo's local instructions before editing. The manifest entry's `localInstructions` field gives the exact path.
 4. Prefer hub helper aliases from [package.json](/Users/microwavedev/workspace/microwave-hub/package.json) instead of rebuilding workflows manually.
