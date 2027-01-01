@@ -26,6 +26,7 @@ Operational metadata lives in [submodules.manifest.json](/Users/microwavedev/wor
 | apiDoc TypeScript plugin, `@apiInterface`, API docs parsing, generated API schema parsing | `apidoc-plugin-ts` | TypeScript parser/plugin support for API documentation generation. |
 | beauty bot, salon booking | `beauty-bot` | Private Telegram booking project. |
 | micro-memora, Micro Memora, offline semantic retrieval, локальный семантический поиск | `micro-memora` | Planned Rust library for ranking local documents. |
+| AI Hysteria, ai-histeria, ai-hysteria, ИИ-Истерия | `ai-histeria` | Public statement archive, editorial reviews and rhetoric clock. |
 | micro-trainer, Micro Trainer, Memora Live, тренажёр интервью | `micro-trainer` | Cross-platform desktop client for interview practice and recording. |
 | турнир на ставках, bet.settled, bet.rollback | `igame-app` | Tournament leaderboard. |
 
@@ -258,6 +259,11 @@ Use [App Master](app-master/README.md) for shared scenario tools, fixture matchi
 
 - Offline Rust search library. Run Cargo checks per the manifest. The model comparison requires explicit local files. See [local instructions](micro-memora/AGENTS.md) and [retrieval plan](micro-memora/docs/plan.md). Open PRs against `main`.
 - Keep Live UI, GPT and library sync in Micro Trainer. The Memora server is a separate optional checkout. Add the build dependency to the manifest when Micro Trainer consumes a pinned library revision.
+
+### `ai-histeria`
+
+- Start with [local instructions](ai-histeria/AGENTS.md), [concept](ai-histeria/docs/concept.md) and [MVP plan](ai-histeria/docs/mvp.md).
+- Documentation only. Open PRs against `main`.
 
 ### `micro-trainer`
 

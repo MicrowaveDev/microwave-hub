@@ -570,6 +570,28 @@
         "beauty-bot",
         "geesome-locals"
       ]
+    },
+    {
+      "name": "ai-histeria",
+      "path": "ai-histeria",
+      "baseBranch": "main",
+      "pushPolicy": "pull_request",
+      "compareBase": "main",
+      "pointerUpdatePolicy": "manual_after_base_branch_update",
+      "packageManager": null,
+      "installCommand": null,
+      "quickVerifyCommand": "git diff --check",
+      "fullVerifyCommand": "git diff --check && git diff --cached --check",
+      "localInstructions": "ai-histeria/AGENTS.md",
+      "keywords": [
+        "ai-histeria",
+        "AI Hysteria",
+        "ai-hysteria",
+        "ИИ-Истерия",
+        "AI Hysteria Clock"
+      ],
+      "dependsOn": [],
+      "downstreamConsumers": []
     }
   ]
 }

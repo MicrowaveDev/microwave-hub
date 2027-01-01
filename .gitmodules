@@ -63,3 +63,7 @@
 	path = app-master
 	url = https://github.com/MicrowaveDev/app-master.git
 	branch = main
+[submodule "ai-histeria"]
+	path = ai-histeria
+	url = https://github.com/MicrowaveDev/ai-histeria.git
+	branch = main

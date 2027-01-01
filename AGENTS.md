@@ -117,6 +117,7 @@ When the active request matches one of the patterns below, load and follow the l
 
 ## Current Submodules
 
+- `ai-histeria`
 - `app-master`
 - `psycho-game`
 - `geesome-node`
