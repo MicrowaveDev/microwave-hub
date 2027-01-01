@@ -20,3 +20,22 @@ Start at hub e606d96, App Master 9a5ddea, Micro Trainer 7e69159, Beauty Bot 8fd5
 ## Plan review
 
 Accepted with a static topic-to-section map and two commands only. Require nonempty sections, explicit package paths and evidence or gaps. Verify in the initialized hub with the reviewed App Master SHA in the index. Use fresh contexts in F and the D revision for Micro Trainer. Separate unaided impressions from the second pass. Keep session IDs and private workspace paths in a local record.
+
+## Results · 2027-01-01
+
+- A–B completed in App Master 59cba2b. Both commands select real Markdown sections for six topics. All 12 outputs measured 2750–3927 bytes. All 61 tests passed. A standalone offline installation of the packed artifact matched the checkout for every combination. The CLI supplies prompts and cannot inspect a product or grant approval.
+- C completed in cac129f, 287417d and 32b75eb. Use `npm run ui:context -- settings` before proposing a change and `npm run ui:review -- settings` for the second pass. Run each separately. The product instructions remain authoritative. Hub helper checks passed.
+- D completed in Micro Trainer [#166](https://github.com/MicrowaveDev/micro-trainer/pull/166). The reviewer checked the shared picker, compact Live and recovery guidance against existing tests and code. Trial work used b3ea04e. The owner merged #166 and #164. The hub tracks 1efb2d5 with both.
+- E completed in Beauty Bot 29a3aaa and Geesome Locals 2800dfa. Studio had replaced the native network select. Both browser tests now interact with the combobox and verify the selected value. No production code changed. Four root and preview installations match App Master. The full hub verifier passed in an isolated checkout and again in the working hub. Scenario suites passed 3/3 and 17/17. Both preview builds, the Beauty mobile and Studio checks and 47 Locals screens at four widths passed. An optional demo replay lacked its archive in the isolated clone. In the original workspace all 27 offline matches were unchanged before and after the update.
+
+### F · Six fresh sessions
+
+Two short proposal requests covered Micro Trainer answer sources and the Beauty Bot preview catalog. Neither request named App Master, a CLI command or an expected design. Evidence came from tool calls, returned sections and handoffs. The second and third pairs received the explicit working directory. These were routing trials, not usability studies.
+
+| Revision | Context attempted | Review attempted | Observations and correction |
+| --- | --- | --- | --- |
+| cac129f | 2/2 | 1/2 | Combined output truncated the settings excerpt. The mock review was filtered. Ask for separate, complete calls. |
+| 287417d | 1/2 | 0/2 | One agent read only the opening of the hub instructions and missed the route. Move it before instruction order. |
+| 32b75eb | 2/2 | 2/2 | Both agents independently obtained both complete excerpts. Both distinguished observations from missing evidence. |
+
+The last Beauty trial reproduced a scrolling search field in Chromium at 320 and 1440 px. The Micro Trainer trial inspected source and reported missing rendered and restart checks. It did not demonstrate every saved picker state. No proposed UI change from these trials was implemented. The small sample establishes that the route works in these cases. It cannot establish consistent future compliance or user comprehension. Recheck a real rendered task when the affected flow next changes.
